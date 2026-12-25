@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/GlassToast/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/GlassToast/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/iOS-17%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="iOS 17+">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
@@ -21,15 +21,23 @@ toasts.show(.success("Photo saved", message: "Added to your library."))
 
 ## Screenshots
 
-Captured from the example app on an iOS 26 simulator by CI.
+Captured from the example app on an iOS 27 simulator by CI.
 
 | Stacked toasts | Bottom edge | Dark mode |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/stack-light.png" alt="Three stacked Liquid Glass toasts" width="260"> | <img src="docs/screenshots/bottom-light.png" alt="Toasts sliding in from the bottom" width="260"> | <img src="docs/screenshots/stack-dark.png" alt="Stacked toasts in dark mode" width="260"> |
 
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/bottom-dark.png" alt="Toasts sliding in from the bottom, in dark mode" width="260">
+
+</details>
+
 ## Features
 
-- 🧊 **Real Liquid Glass** via `glassEffect` and `GlassEffectContainer` on iOS 26 / macOS 26, so stacked toasts melt into each other.
+- 🧊 **Real Liquid Glass** via `glassEffect` and `GlassEffectContainer` on iOS 26+ / macOS 26+, so stacked toasts melt into each other.
 - 🪄 **Graceful fallback** to `ultraThinMaterial` on iOS 17 and 18, same API.
 - 📚 **Smart queue**: a maximum number on screen, the rest wait their turn; identical toasts are de-duplicated.
 - 👆 **Swipe to dismiss** with rubber-banding, and the timer pauses while the finger is down.
@@ -53,7 +61,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/GlassToast", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/GlassToast", from: "1.1.0")
 ]
 ```
 
@@ -143,7 +151,7 @@ When more toasts arrive than `maxVisible`, they wait in line and slide in as soo
 
 ## How it looks on each OS
 
-| | iOS 26 / macOS 26 | iOS 17 – 18 / macOS 14 – 15 |
+| | iOS 26+ / macOS 26+ | iOS 17 – 18 / macOS 14 – 15 |
 | --- | --- | --- |
 | Background | `glassEffect(.regular.tint(…).interactive())` | `.ultraThinMaterial` + hairline border + soft shadow |
 | Grouping | `GlassEffectContainer` merges nearby toasts | Regular stack |
@@ -161,7 +169,7 @@ open GlassToastDemo.xcodeproj
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
 - iOS 17+ / macOS 14+ (Liquid Glass automatically on 26+)
 
 ## Contributing
